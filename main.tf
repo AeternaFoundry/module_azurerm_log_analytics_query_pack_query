@@ -11,5 +11,15 @@ resource "azurerm_log_analytics_query_pack_query" "log_analytics_query_pack_quer
   resource_types           = each.value.resource_types
   solutions                = each.value.solutions
   tags                     = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
